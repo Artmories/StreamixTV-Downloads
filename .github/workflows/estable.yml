@@ -1,0 +1,64 @@
+name: Publicar APK aprobado
+on:
+  push:
+    branches: [main]
+    paths: [aprobacion.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publicacion-estable
+  cancel-in-progress: false
+jobs:
+  validar:
+    if: github.repository == 'Artmories/StreamixTV-Downloads' && github.ref == 'refs/heads/main' && github.actor == 'Artmories'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_REPO: Artmories/StreamixTV-Downloads
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Validar aprobación, firma, identidad y versión
+        run: |
+          set -euo pipefail
+          version=$(jq -er '.version' aprobacion.json)
+          sha=$(jq -er '.sha256' aprobacion.json)
+          code=$(jq -er '.versionCode' aprobacion.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$sha" =~ ^[0-9a-f]{64}$ && "$code" =~ ^[1-9][0-9]{0,8}$ ]]
+          jq -e '.aprobado == true' aprobacion.json
+          gh api --paginate "repos/$GH_REPO/releases?per_page=100" --slurp | jq 'add' > "$RUNNER_TEMP/releases.json"
+          jq -e --arg tag "v$version" 'all(.[]; .tag_name != $tag)' "$RUNNER_TEMP/releases.json"
+          previous=$(jq '[.[]|select(.draft==false and .prerelease==false)|.body|capture("versionCode=(?<code>[0-9]+)")|.code|tonumber]|max // 100' "$RUNNER_TEMP/releases.json")
+          (( code > previous ))
+          id=$(jq -er --arg tag "stage-$version" '[.[]|select(.draft and .tag_name==$tag and (.assets|length)==1)|.assets[0]|select(.name=="StreamixTV.apk" and .state=="uploaded")|.id] | if length==1 then .[0] else error("Falta borrador firmado único") end' "$RUNNER_TEMP/releases.json")
+          gh api -H 'Accept: application/octet-stream' "repos/$GH_REPO/releases/assets/$id" > StreamixTV.apk
+          echo "$sha  StreamixTV.apk" | sha256sum -c -
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          "$tools/apksigner" verify --verbose --print-certs StreamixTV.apk > cert.txt 2> verify.log
+          grep -Fx 'Signer #1 certificate SHA-256 digest: 47415ac6efc3007376538d36a4f9d2335e8b98fc6f0fa9907f0f0111b5dc94d4' cert.txt
+          grep -F 'Verified using v2 scheme (APK Signature Scheme v2): true' cert.txt
+          test "$(grep -c 'certificate SHA-256 digest:' cert.txt)" = 1
+          "$tools/aapt" dump badging StreamixTV.apk > manifest.txt
+          grep -F "package: name='mx.streamix.tv' versionCode='$code' versionName='$version'" manifest.txt
+          grep -F "leanback-launchable-activity:" manifest.txt
+          if grep -q application-debuggable manifest.txt; then exit 1; fi
+          unzip -tq StreamixTV.apk
+          printf 'VERSION=%s\nCODE=%s\nSHA=%s\n' "$version" "$code" "$sha" >> "$GITHUB_ENV"
+      - name: Publicar exclusivamente el archivo que pasó los controles
+        run: |
+          set -euo pipefail
+          echo "$SHA  StreamixTV.apk" | sha256sum -c -
+          gh release create "v$VERSION" StreamixTV.apk --target "$GITHUB_SHA" --latest --title "StreamixTV $VERSION" --notes "Android TV · mx.streamix.tv · versionCode=$CODE · SHA-256: $SHA"
+      - name: Comprobar descarga sin credenciales
+        env:
+          GH_TOKEN: ''
+        run: |
+          set -euo pipefail
+          for i in 1 2 3 4 5; do
+            if curl -q -fsSL --proto '=https' --proto-redir '=https' --max-time 60 'https://github.com/Artmories/StreamixTV-Downloads/releases/latest/download/StreamixTV.apk' -o "$RUNNER_TEMP/public.apk" && echo "$SHA  $RUNNER_TEMP/public.apk" | sha256sum -c -; then echo "APK público verificado sin sesión"; exit 0; fi
+            sleep 10
+          done
+          exit 1
