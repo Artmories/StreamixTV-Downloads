@@ -4,6 +4,10 @@ Reproductor para Android TV, Google TV y dispositivos Fire TV compatibles con AP
 
 **[Descargar la última versión estable](https://github.com/Artmories/StreamixTV-Downloads/releases/latest/download/StreamixTV.apk)** · [Versiones anteriores](https://github.com/Artmories/StreamixTV-Downloads/releases)
 
+### Downloader · 3029409
+
+En Downloader, escribe **3029409** y pulsa Go. El [enlace corto oficial](https://aftv.news/3029409) apunta a la última versión estable. [Consultar el destino](https://aftv.news/3029409+).
+
 ### Instalación
 
 1. Abre el enlace en Downloader o transfiere el APK al televisor mediante USB.
