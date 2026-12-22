@@ -15,6 +15,8 @@ En Downloader, escribe **3029409** y pulsa Go. El [enlace corto oficial](https:/
 3. Elige Instalar. Después retira el permiso de instalación de esa aplicación.
 4. Escribe tu usuario y contraseña y selecciona **Iniciar sesión**. Usa el ojo para comprobar la contraseña. Si aún no tienes cuenta, pulsa **Solicitar acceso** y escanea el QR ampliado con el celular para abrir WhatsApp. La programación e imágenes dependen de lo que entregue tu proveedor.
 
+Desde la versión 1.0.3, cada dispositivo guarda el acceso cifrado tras validar la cuenta y muestra los primeros títulos mientras termina de cargar el catálogo. Si la carga queda parcial, vuelve a actualizar el catálogo en Ajustes.
+
 ### Actualizaciones
 
 La 1.0.1 requiere actualización manual. Desde la 1.0.2, la app busca nuevas versiones mientras está abierta y ofrece un aviso. La instalación requiere tu confirmación. Vuelve a usar el mismo enlace y selecciona Actualizar sin desinstalar. La versión de pruebas con certificado Android Debug requiere una desinstalación inicial que borra sus datos. Guarda tu acceso antes de realizarla. Android puede impedir instalar versiones anteriores encima de una versión más reciente.
