@@ -15,7 +15,9 @@ En Downloader, escribe **3029409** y pulsa Go. El [enlace corto oficial](https:/
 3. Elige Instalar. Después retira el permiso de instalación de esa aplicación.
 4. Escribe tu usuario y contraseña y selecciona **Iniciar sesión**. Usa el ojo para comprobar la contraseña. Si aún no tienes cuenta, pulsa **Solicitar acceso** y escanea el QR ampliado con el celular para abrir WhatsApp. La programación e imágenes dependen de lo que entregue tu proveedor.
 
-Desde la versión 1.0.3, cada dispositivo guarda el acceso cifrado tras validar la cuenta y muestra los primeros títulos mientras termina de cargar el catálogo. Si la carga queda parcial, vuelve a actualizar el catálogo en Ajustes.
+Cada dispositivo guarda el acceso cifrado tras validar la cuenta. En la versión 1.0.4, usa las flechas arriba y abajo en el menú y pulsa OK para abrir una sección. En En vivo, Películas o Series, pulsa OK sobre una categoría y muévete a la derecha para ver sus títulos. Buscar consulta los títulos guardados y las categorías conocidas.
+
+En Ajustes puedes pausar o reanudar las descargas y cambiar la vigencia de los datos. Por defecto, el catálogo se renueva al consultar una categoría después de 24 horas y la guía del canal después de 6 horas o cuando falte programación. Actualizar vuelve a consultar las categorías y su primer grupo. El resto se descarga al abrirlo. La información depende del proveedor.
 
 ### Actualizaciones
 
