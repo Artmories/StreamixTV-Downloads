@@ -13,11 +13,11 @@ En Downloader, escribe **3029409** y pulsa Go. El [enlace corto oficial](https:/
 1. Abre el enlace en Downloader o transfiere el APK al televisor mediante USB.
 2. Abre StreamixTV.apk. Si el televisor lo solicita, permite temporalmente instalar aplicaciones desde Downloader o el gestor de archivos utilizado.
 3. Elige Instalar. Después retira el permiso de instalación de esa aplicación.
-4. En StreamixTV+, selecciona Ingresar enlace, pega la URL HTTPS de tu lista M3U Plus o de acceso Xtream y pulsa Cargar catálogo.
+4. Escribe tu usuario y contraseña y selecciona **Iniciar sesión**. Usa el ojo para comprobar la contraseña. Si aún no tienes cuenta, pulsa **Solicitar acceso** y escanea el QR ampliado con el celular para abrir WhatsApp. La programación e imágenes dependen de lo que entregue tu proveedor.
 
 ### Actualizaciones
 
-Vuelve a usar el mismo enlace y selecciona Actualizar sin desinstalar. La versión de pruebas con certificado Android Debug requiere una desinstalación inicial que borra sus datos. Guarda tu acceso antes de realizarla. Android puede impedir instalar versiones anteriores encima de una versión más reciente.
+La 1.0.1 requiere actualización manual. Desde la 1.0.2, la app busca nuevas versiones mientras está abierta y ofrece un aviso. La instalación requiere tu confirmación. Vuelve a usar el mismo enlace y selecciona Actualizar sin desinstalar. La versión de pruebas con certificado Android Debug requiere una desinstalación inicial que borra sus datos. Guarda tu acceso antes de realizarla. Android puede impedir instalar versiones anteriores encima de una versión más reciente.
 
 Paquete `mx.streamix.tv` · Certificado SHA-256 `47415ac6efc3007376538d36a4f9d2335e8b98fc6f0fa9907f0f0111b5dc94d4`
 
